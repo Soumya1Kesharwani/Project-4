@@ -12,8 +12,6 @@ function Footer() {
                     AI-powered interview preparation platform designed to improve
                     communication skills, technical depth and professional confidence.
                 </p>
-
-
             </div>
         </div>
     )

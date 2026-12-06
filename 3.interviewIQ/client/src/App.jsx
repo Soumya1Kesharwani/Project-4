@@ -9,7 +9,7 @@ import { setUserData } from './redux/userSlice';
 import InterviewReport from './pages/interviewReport';
 import InterviewHistory from './pages/InterviewHistory';
 import Pricing from './pages/Pricing';
-export const ServerUrl = "http://localhost:8000";
+export const ServerUrl = (import.meta.env.VITE_SERVER_URL || "http://localhost:8000").replace(/\/$/, "");
 
 const App = () => {
   const dispatch = useDispatch();
