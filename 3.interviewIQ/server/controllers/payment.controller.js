@@ -1,10 +1,11 @@
-import razorpay from "../config/razorpay.js";
+import getRazorpay from "../config/razorpay.js";
 import Payment from "../models/payment.model.js";
 import User from "../models/user.model.js";
 import crypto from "crypto";
 
 export const createOrder = async (req, res) => {
     try {
+        const razorpay = getRazorpay();
         const { planId, amount, credits } = req.body;
         if (!amount || !credits) {
             return res.status(400).json({ message: "Invalid plan data" });
