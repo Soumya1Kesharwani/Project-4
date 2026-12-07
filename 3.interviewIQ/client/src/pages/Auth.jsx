@@ -7,15 +7,18 @@ import { auth, provider } from "../utils/firebase";
 import { ServerUrl } from "../App";
 import axios from "axios";
 import { setUserData } from "../redux/userSlice";
+import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
 const Auth = ({ isModel = false }) => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
+    const [authError, setAuthError] = useState("");
 
     const handleGoogleAuth = async () => {
         try {
+            setAuthError("");
             const response = await signInWithPopup(auth, provider);
             const user = response.user;
             const name = user.displayName;
@@ -32,6 +35,7 @@ const Auth = ({ isModel = false }) => {
         } catch (error) {
             console.log(error);
             dispatch(setUserData(null));
+            setAuthError(error?.response?.data?.message || error?.message || "Login failed. Please try again.");
         }
     };
 
@@ -59,6 +63,11 @@ const Auth = ({ isModel = false }) => {
                     Sign in to start AI-powered mock interviews,
                     track your progress, and unlock detailed performance insights.
                 </p>
+                {authError && (
+                    <p className='text-red-500 text-xs text-center mb-4 bg-red-50 border border-red-200 rounded-lg px-3 py-2'>
+                        {authError}
+                    </p>
+                )}
                 <motion.button
                     onClick={handleGoogleAuth}
                     whileHover={{ opacity: 0.9, scale: 1.03 }}
